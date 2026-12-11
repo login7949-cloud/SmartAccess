@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Activity Logs | Smart Web Access</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+    <link rel="stylesheet"
+          href="/static/css/activity.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body>
+
+    <div class="activity-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="activity-sidebar">
+
+            <h2>Smart Access</h2>
+
+            <p class="sidebar-subtitle">
+                Network Protection System
+            </p>
+
+            <nav>
+
+                <a href="/">
+                    Dashboard
+                </a>
+
+                <a href="/device-permissions">
+                    Device Permissions
+                </a>
+
+                <a href="/access-control">
+                    Access Control
+                </a>
+
+<a href="/bandwidth">
+    Bandwidth Management
+</a>
+
+
+
+                <a href="/activity-logs"
+                   class="active">
+                    Activity Logs
+                </a>
+
+                <a href="/security-alerts">
+                    Security Alerts
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="activity-main">
+
+            <header class="activity-header">
+
+                <div>
+
+                    <h1>Activity Logs</h1>
+
+                    <p>
+                        Monitor recorded network requests
+                        and access decisions.
+                    </p>
+
+                </div>
+
+                <button id="refreshLogs"
+                        class="activity-button">
+
+                    Refresh
+
+                </button>
+
+            </header>
+
+
+            <!-- STATISTICS -->
+
+            <section class="activity-stats">
+
+                <div class="activity-card">
+
+                    <span>Total Requests</span>
+
+                    <h2 id="totalRequests">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>Allowed Requests</span>
+
+                    <h2 id="allowedRequests"
+                        class="text-green">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>Blocked Requests</span>
+
+                    <h2 id="blockedRequests"
+                        class="text-red">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>Warnings</span>
+
+                    <h2 id="warningRequests"
+                        class="text-yellow">0</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- FILTERS -->
+
+            <section class="activity-panel">
+
+                <h2>Request History</h2>
+
+                <div class="activity-filters">
+
+                    <input type="search"
+                           id="searchLogs"
+                           placeholder="Search domain, device or IP">
+
+                    <select id="deviceFilter">
+
+                        <option value="">
+                            All Devices
+                        </option>
+
+                    </select>
+
+                    <select id="actionFilter">
+
+                        <option value="">
+                            All Actions
+                        </option>
+
+                        <option value="ALLOW">
+                            Allowed
+                        </option>
+
+                        <option value="BLOCK">
+                            Blocked
+                        </option>
+
+                        <option value="WARNING">
+                            Warning
+                        </option>
+
+                    </select>
+
+                    <button id="resetFilters"
+                            class="activity-button secondary">
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="activity-table-wrapper">
+
+                    <table class="activity-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Timestamp</th>
+                                <th>Device</th>
+                                <th>IP Address</th>
+                                <th>Role</th>
+                                <th>Domain</th>
+                                <th>Category</th>
+                                <th>Action</th>
+                                <th>Reason</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="activityTable">
+
+                            <tr>
+
+                                <td colspan="8"
+                                    class="empty-state">
+
+                                    Loading activity logs...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+
+                <div class="activity-pagination">
+
+                    <span id="resultInfo">
+                        0 records
+                    </span>
+
+                    <div class="pagination-buttons">
+
+                        <button id="previousPage"
+                                class="activity-button secondary">
+
+                            Previous
+
+                        </button>
+
+                        <span id="pageInfo">
+                            Page 1 of 1
+                        </span>
+
+                        <button id="nextPage"
+                                class="activity-button secondary">
+
+                            Next
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <p class="activity-note">
+
+                Activity records represent captured DNS
+                requests, not complete browsing history.
+
+            </p>
+
+        </main>
+
+    </div>
+
+    <script src="/static/js/activity_logs.js"></script>
+
+</body>
+
+</html>

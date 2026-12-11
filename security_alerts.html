@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Security Alerts | Smart Web Access</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+    <link rel="stylesheet"
+          href="/static/css/activity.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body>
+
+    <div class="activity-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="activity-sidebar">
+
+            <h2>Smart Access</h2>
+
+            <p class="sidebar-subtitle">
+                Network Protection System
+            </p>
+
+            <nav>
+
+                <a href="/">
+                    Dashboard
+                </a>
+
+                <a href="/device-permissions">
+                    Device Permissions
+                </a>
+
+                <a href="/access-control">
+                    Access Control
+                </a>
+
+<a href="/bandwidth">
+    Bandwidth Management
+</a>
+
+
+
+                <a href="/activity-logs">
+                    Activity Logs
+                </a>
+
+                <a href="/security-alerts"
+                   class="active">
+                    Security Alerts
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="activity-main">
+
+            <header class="activity-header">
+
+                <div>
+
+                    <h1>Security Alerts</h1>
+
+                    <p>
+                        Monitor security threats,
+                        violations and device restrictions.
+                    </p>
+
+                </div>
+
+                <button id="refreshAlerts"
+                        class="activity-button">
+
+                    Refresh
+
+                </button>
+
+            </header>
+
+
+            <!-- STATISTICS -->
+
+            <section class="activity-stats">
+
+                <div class="activity-card">
+
+                    <span>Total Alerts</span>
+
+                    <h2 id="totalAlerts"
+                        class="text-blue">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>High Severity</span>
+
+                    <h2 id="highAlerts"
+                        class="text-yellow">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>Critical Alerts</span>
+
+                    <h2 id="criticalAlerts"
+                        class="text-red">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>Suspended Devices</span>
+
+                    <h2 id="suspendedDevices"
+                        class="text-red">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>Total Violations</span>
+
+                    <h2 id="totalViolations"
+                        class="text-yellow">0</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECURITY ALERTS -->
+
+            <section class="activity-panel">
+
+                <h2>Security Alert History</h2>
+
+                <div class="activity-filters">
+
+                    <input type="search"
+                           id="searchAlerts"
+                           placeholder="Search domain, device or threat">
+
+                    <select id="deviceFilter">
+
+                        <option value="">
+                            All Devices
+                        </option>
+
+                    </select>
+
+                    <select id="severityFilter">
+
+                        <option value="">
+                            All Severity Levels
+                        </option>
+
+                        <option value="LOW">
+                            Low
+                        </option>
+
+                        <option value="MEDIUM">
+                            Medium
+                        </option>
+
+                        <option value="HIGH">
+                            High
+                        </option>
+
+                        <option value="CRITICAL">
+                            Critical
+                        </option>
+
+                    </select>
+
+                    <button id="resetFilters"
+                            class="activity-button secondary">
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+
+                <!-- ALERT TABLE -->
+
+                <div class="activity-table-wrapper">
+
+                    <table class="activity-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Timestamp</th>
+                                <th>Device</th>
+                                <th>IP Address</th>
+                                <th>Role</th>
+                                <th>Domain</th>
+                                <th>Threat Type</th>
+                                <th>Severity</th>
+                                <th>Current Violations</th>
+                                <th>Current Access</th>
+                                <th>Suspension Until</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="securityTable">
+
+                            <tr>
+
+                                <td colspan="10"
+                                    class="empty-state">
+
+                                    Loading security alerts...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+
+                <div class="activity-pagination">
+
+                    <span id="resultInfo">
+                        0 records
+                    </span>
+
+                    <div class="pagination-buttons">
+
+                        <button id="previousPage"
+                                class="activity-button secondary">
+
+                            Previous
+
+                        </button>
+
+                        <span id="pageInfo">
+                            Page 1 of 1
+                        </span>
+
+                        <button id="nextPage"
+                                class="activity-button secondary">
+
+                            Next
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- VIOLATION HISTORY -->
+
+            <section class="activity-panel">
+
+                <h2>Recent Violation History</h2>
+
+                <div class="activity-table-wrapper">
+
+                    <table class="activity-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Timestamp</th>
+                                <th>Device</th>
+                                <th>IP Address</th>
+                                <th>Domain</th>
+                                <th>Category</th>
+                                <th>Violation Type</th>
+                                <th>Action Taken</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="violationTable">
+
+                            <tr>
+
+                                <td colspan="7"
+                                    class="empty-state">
+
+                                    Loading violation history...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="activity-note">
+
+                    Showing the latest 100 recorded violations.
+
+                </p>
+
+            </section>
+
+
+            <p class="activity-note">
+
+                Security alerts are based on detected
+                requests to domains classified as threats.
+                Current device status may differ from its
+                status when an alert was recorded.
+
+            </p>
+
+        </main>
+
+    </div>
+
+    <script src="/static/js/security_alerts.js"></script>
+
+</body>
+
+</html>
