@@ -1,0 +1,378 @@
+/* ==========================================
+   ACTIVITY AND SECURITY INTERFACE
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b1120;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+}
+
+.activity-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.activity-sidebar {
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding: 25px 18px;
+    background: #111827;
+    border-right: 1px solid #263244;
+    overflow-y: auto;
+}
+
+.activity-sidebar h2 {
+    color: #38bdf8;
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.sidebar-subtitle {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 35px;
+}
+
+.activity-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activity-sidebar nav a {
+    display: block;
+    padding: 13px 15px;
+    color: #94a3b8;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.activity-sidebar nav a:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.activity-sidebar nav a.active {
+    background: #16324b;
+    color: #38bdf8;
+}
+
+/* MAIN CONTENT */
+
+.activity-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.activity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.activity-header h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    color: #f8fafc;
+}
+
+.activity-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* STATISTICS */
+
+.activity-stats {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.activity-card {
+    background: #111827;
+    border: 1px solid #263244;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.activity-card span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.activity-card h2 {
+    margin: 15px 0 0;
+    font-size: 32px;
+}
+
+.text-green {
+    color: #22c55e;
+}
+
+.text-red {
+    color: #ef4444;
+}
+
+.text-yellow {
+    color: #eab308;
+}
+
+.text-blue {
+    color: #38bdf8;
+}
+
+/* PANEL */
+
+.activity-panel {
+    background: #111827;
+    border: 1px solid #263244;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.activity-panel h2 {
+    margin: 0 0 20px;
+    font-size: 19px;
+}
+
+/* FILTERS */
+
+.activity-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.activity-filters input,
+.activity-filters select {
+    background: #0b1120;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 11px 13px;
+    font-size: 13px;
+    outline: none;
+}
+
+.activity-filters input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.activity-filters select {
+    min-width: 145px;
+}
+
+.activity-filters input:focus,
+.activity-filters select:focus {
+    border-color: #38bdf8;
+}
+
+/* BUTTONS */
+
+.activity-button {
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.activity-button:hover {
+    background: #0369a1;
+}
+
+.activity-button.secondary {
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+.activity-button.secondary:hover {
+    background: #334155;
+}
+
+.activity-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* TABLE */
+
+.activity-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.activity-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.activity-table th {
+    padding: 14px 12px;
+    text-align: left;
+    color: #94a3b8;
+    background: #0b1120;
+    white-space: nowrap;
+    border-bottom: 1px solid #334155;
+}
+
+.activity-table td {
+    padding: 14px 12px;
+    color: #cbd5e1;
+    border-bottom: 1px solid #263244;
+    overflow-wrap: anywhere;
+}
+
+.activity-table tbody tr:hover {
+    background: #182235;
+}
+
+.activity-table td.empty-state {
+    text-align: center;
+    padding: 35px;
+    color: #64748b;
+}
+
+/* STATUS BADGES */
+
+.activity-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+    background: #334155;
+    color: #cbd5e1;
+}
+
+.activity-badge.allow,
+.activity-badge.allowed,
+.activity-badge.low {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.activity-badge.block,
+.activity-badge.denied,
+.activity-badge.high {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.activity-badge.warning,
+.activity-badge.medium,
+.activity-badge.pending {
+    background: rgba(234, 179, 8, 0.15);
+    color: #facc15;
+}
+
+.activity-badge.critical,
+.activity-badge.suspended {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+}
+
+/* PAGINATION */
+
+.activity-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.activity-note {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .activity-layout {
+        flex-direction: column;
+    }
+
+    .activity-sidebar {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+
+    .activity-sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .activity-sidebar nav a {
+        white-space: nowrap;
+    }
+
+    .activity-main {
+        padding: 15px;
+    }
+
+    .activity-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .activity-card {
+        padding: 15px;
+    }
+
+    .activity-header h1 {
+        font-size: 23px;
+    }
+
+    .activity-filters input,
+    .activity-filters select {
+        width: 100%;
+    }
+
+    .activity-panel {
+        padding: 15px;
+    }
+}

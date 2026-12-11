@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartAccess | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div>
+                <h2>SmartAccess</h2>
+                <p>Network Protection</p>
+            </div>
+
+        </div>
+
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-item active">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+
+            <a href="/device-permissions" class="nav-item">
+                <i class="fa-solid fa-laptop"></i>
+                Device Permissions
+            </a>
+
+            <a href="/access-control" class="nav-item">
+                <i class="fa-solid fa-user-lock"></i>
+                Access Control
+            </a>
+
+<a href="/bandwidth" class="nav-item">
+
+    <i class="fa-solid fa-gauge-high"></i>
+
+    <span>Bandwidth Management</span>
+
+</a>
+
+
+
+            <button class="nav-item future-menu">
+                <i class="fa-solid fa-wifi"></i>
+                Hotspot Management
+            </button>
+
+        </nav>
+
+        <p class="menu-label">NETWORK & SECURITY</p>
+
+        <nav class="navigation">
+
+            <button class="nav-item future-menu">
+                <i class="fa-solid fa-gauge-high"></i>
+                Bandwidth Management
+            </button>
+
+            <button class="nav-item future-menu">
+                <i class="fa-solid fa-database"></i>
+                Quota Management
+            </button>
+
+            <a href="/security-alerts" class="nav-item">
+                <i class="fa-solid fa-shield-virus"></i>
+                Security Alerts
+            </a>
+
+            <button class="nav-item future-menu">
+                <i class="fa-solid fa-ban"></i>
+                Domain Rules
+            </button>
+
+            <a href="/activity-logs" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Activity Logs
+            </a>
+
+        </nav>
+
+        <p class="menu-label">SYSTEM</p>
+
+        <nav class="navigation">
+
+            <button class="nav-item future-menu">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="server-info">
+
+                <span class="server-dot"></span>
+
+                <div>
+                    <strong>Local Server</strong>
+                    <p>Windows 11</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menu-toggle" class="icon-button">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <span>Overview / Dashboard</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="live-badge" id="live-badge">
+                    <span class="live-dot"></span>
+                    Live Monitoring
+                </span>
+
+                <div class="avatar">AD</div>
+
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <small>Network Operator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+
+            <!-- PAGE TITLE -->
+
+            <section class="page-heading">
+
+                <div>
+
+                    <h1>Network Overview</h1>
+
+                    <p>
+                        Monitor and manage your hotspot network
+                        from one dashboard.
+                    </p>
+
+                </div>
+
+                <button class="primary-button" id="refresh-btn">
+
+                    <i class="fa-solid fa-rotate"></i>
+
+                    Refresh Data
+
+                </button>
+
+            </section>
+
+
+            <!-- HOTSPOT BANNER -->
+
+            <section class="hotspot-banner">
+
+                <div class="banner-content">
+
+                    <span class="banner-label">
+                        NETWORK STATUS
+                    </span>
+
+                    <h2>SmartAccess Network</h2>
+
+                    <p>
+                        Centralized web access management
+                        and network protection.
+                    </p>
+
+                    <div class="banner-details">
+
+                        <span>
+                            <i class="fa-solid fa-network-wired"></i>
+                            Gateway:
+                            <strong id="hotspot-ip">--</strong>
+                        </span>
+
+                        <span>
+                            <i class="fa-brands fa-windows"></i>
+                            Windows 11
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="banner-status">
+
+                    <div class="wifi-circle">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+
+                    <span id="hotspot-status">
+                        Checking...
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="statistics">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Registered Devices</span>
+
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-laptop"></i>
+                        </div>
+
+                    </div>
+
+                    <h2 id="total-devices">0</h2>
+
+                    <p>Total detected and saved</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Online Devices</span>
+
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-signal"></i>
+                        </div>
+
+                    </div>
+
+                    <h2 id="online-devices">0</h2>
+
+                    <p>Devices detected as online</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Blocked Requests</span>
+
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-ban"></i>
+                        </div>
+
+                    </div>
+
+                    <h2 id="blocked-requests">0</h2>
+
+                    <p>Recorded blocked requests</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Security Alerts</span>
+
+                        <div class="stat-icon red">
+                            <i class="fa-solid fa-shield-virus"></i>
+                        </div>
+
+                    </div>
+
+                    <h2 id="security-alerts">0</h2>
+
+                    <p>Recorded security threats</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEVICE TABLE -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>Connected Devices</h2>
+
+                        <p>Monitor registered hotspot devices.</p>
+
+                    </div>
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text"
+                               id="device-search"
+                               placeholder="Search devices...">
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Device</th>
+                                <th>IP Address</th>
+                                <th>MAC Address</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="device-table">
+
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    Loading devices...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="panel-footer">
+
+                    <span id="device-count">
+                        Showing 0 devices
+                    </span>
+
+                    <span id="last-update">
+                        Waiting for scanner...
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- SYSTEM INFORMATION -->
+
+            <section class="bottom-grid">
+
+                <div class="panel info-panel">
+
+                    <h2>Device Distribution</h2>
+
+                    <p>Current scanner results</p>
+
+                    <div class="distribution-item">
+
+                        <span>Online</span>
+
+                        <strong id="online-count">0</strong>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div id="online-bar"
+                             class="progress-fill green-bar">
+                        </div>
+
+                    </div>
+
+                    <div class="distribution-item">
+
+                        <span>No Response / Unknown</span>
+
+                        <strong id="other-count">0</strong>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div id="other-bar"
+                             class="progress-fill orange-bar">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel info-panel">
+
+                    <h2>System Modules</h2>
+
+                    <p>Current development status</p>
+
+                    <div class="module-row">
+
+                        <span>Device Scanner</span>
+
+                        <span class="module-ready">Integrated</span>
+
+                    </div>
+
+                    <div class="module-row">
+
+                        <span>SQLite Database</span>
+
+                        <span class="module-ready">Integrated</span>
+
+                    </div>
+
+                    <div class="module-row">
+
+                        <span>Website Categories</span>
+
+                        <span id="category-count">0 categories</span>
+
+                    </div>
+
+                    <div class="module-row">
+
+                        <span>DNS Filtering</span>
+
+                        <span class="module-ready">Integrated</span>
+
+                    </div>
+
+                    <div class="module-row">
+
+                        <span>Bandwidth Control</span>
+
+                        <span class="module-pending">Pending</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="footer">
+
+                SmartAccess © 2026 |
+                Smart Web Access Management and Protection System
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <!-- DEVICE MANAGEMENT MODAL -->
+
+<div id="device-modal" class="modal-overlay">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Manage Device</h2>
+                <p>Update device information and permissions.</p>
+            </div>
+
+            <button id="close-modal" class="close-modal">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="device-form">
+
+            <input type="hidden" id="device-id">
+
+            <div class="form-group">
+
+                <label>Device Name</label>
+
+                <input
+                    type="text"
+                    id="device-name"
+                    maxlength="50"
+                    placeholder="Enter device name"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>IP Address</label>
+
+                <input
+                    type="text"
+                    id="device-ip"
+                    readonly
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>MAC Address</label>
+
+                <input
+                    type="text"
+                    id="device-mac"
+                    readonly
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>User Role</label>
+
+                <select id="device-role" required>
+
+                    <option value="">Loading roles...</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Connection Status</label>
+
+                <input
+                    type="text"
+                    id="device-status"
+                    readonly
+                >
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancel-modal"
+                    class="cancel-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-button"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    <!-- NOTIFICATION -->
+
+    <div id="toast" class="toast"></div>
+
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}">
+    </script>
+
+</body>
+
+</html>

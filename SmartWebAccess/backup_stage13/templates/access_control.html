@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Access Control | SmartAccess</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <h2>SmartAccess</h2>
+        <p>Network Protection</p>
+    </div>
+
+    <p class="menu-label">WORKSPACE</p>
+
+    <nav class="navigation">
+        <a href="/" class="nav-item">Dashboard</a>
+        <a href="/device-permissions" class="nav-item">Device Permissions</a>
+        <a href="/access-control" class="nav-item active">Access Control</a>
+        <a href="/activity-logs" class="nav-item">Activity Logs</a>
+        <a href="/security-alerts" class="nav-item">Security Alerts</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="server-info">
+            <strong>Local Server</strong>
+            <p>Windows 11</p>
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+            Network Management / Access Control
+        </div>
+
+        <div class="topbar-right">
+            <span class="live-badge">
+                Access Control
+            </span>
+        </div>
+
+    </header>
+
+
+    <div class="content">
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <div>
+
+                <h1>Access Control</h1>
+
+                <p>
+                    Manage website categories, role-based
+                    policies and network security settings.
+                </p>
+
+            </div>
+
+            <button class="primary-button"
+                    id="refresh-data">
+
+                Refresh Data
+
+            </button>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="statistics">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Total Roles</span>
+                </div>
+
+                <h2 id="total-roles">0</h2>
+
+                <p>Registered user roles</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Categories</span>
+                </div>
+
+                <h2 id="total-categories">0</h2>
+
+                <p>Website categories</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Blocked Policies</span>
+                </div>
+
+                <h2 id="blocked-policies">0</h2>
+
+                <p>Restricted access policies</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Allowed Policies</span>
+                </div>
+
+                <h2 id="allowed-policies">0</h2>
+
+                <p>Permitted access policies</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WEBSITE CATEGORIES ================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Website Categories</h2>
+
+                    <p>
+                        Manage website classification.
+                    </p>
+
+                </div>
+
+                <button class="primary-button"
+                        id="add-category">
+
+                    + Add Category
+
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Category</th>
+
+                            <th>Description</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="category-table">
+
+                        <tr>
+
+                            <td colspan="4"
+                                class="empty-state">
+
+                                Loading categories...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ACCESS POLICIES ================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Role-Based Access Policies</h2>
+
+                    <p>
+                        Configure website access for each role.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead id="policy-header">
+                    </thead>
+
+                    <tbody id="policy-table">
+
+                        <tr>
+
+                            <td class="empty-state">
+
+                                Loading access policies...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="panel-footer">
+
+                <span>
+                    Policy changes are saved automatically.
+                </span>
+
+                <span>
+                    ALLOW / BLOCK / WARNING
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SECURITY SETTINGS ================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Security Settings</h2>
+
+                    <p>
+                        Configure violation limits and
+                        automatic suspension.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div style="padding: 24px;">
+
+                <form id="security-form">
+
+                    <div class="form-group">
+
+                        <label>
+                            Maximum Violations
+                        </label>
+
+                        <input type="number"
+                               id="max-violations"
+                               min="1"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            First Suspension (Minutes)
+                        </label>
+
+                        <input type="number"
+                               id="first-suspension"
+                               min="0"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Second Suspension (Minutes)
+                        </label>
+
+                        <input type="number"
+                               id="second-suspension"
+                               min="0"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Third Suspension (Minutes)
+                        </label>
+
+                        <input type="number"
+                               id="third-suspension"
+                               min="0"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Automatic Suspension
+                        </label>
+
+                        <select id="auto-suspend">
+
+                            <option value="1">
+                                Enabled
+                            </option>
+
+                            <option value="0">
+                                Disabled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            New Device Approval
+                        </label>
+
+                        <select id="new-device-approval">
+
+                            <option value="1">
+                                Required
+                            </option>
+
+                            <option value="0">
+                                Not Required
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="primary-button">
+
+                        Save Security Settings
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= VIOLATION HISTORY ================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Violation History</h2>
+
+                    <p>
+                        Review recorded network violations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Device</th>
+
+                            <th>IP Address</th>
+
+                            <th>Domain</th>
+
+                            <th>Category</th>
+
+                            <th>Violation</th>
+
+                            <th>Action</th>
+
+                            <th>Time</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="violation-table">
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="empty-state">
+
+                                Loading violation history...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+
+            SmartAccess © 2026
+
+        </footer>
+
+    </div>
+
+</main>
+
+
+<!-- ================= CATEGORY MODAL ================= -->
+
+<div id="category-modal"
+     class="modal-overlay"
+     style="display: none;">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="modal-title">
+                    Add Category
+                </h2>
+
+                <p>
+                    Configure website category information.
+                </p>
+
+            </div>
+
+            <button id="close-category"
+                    class="close-modal">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <form id="category-form">
+
+            <input type="hidden"
+                   id="category-id">
+
+
+            <div class="form-group">
+
+                <label>
+                    Category Name
+                </label>
+
+                <input type="text"
+                       id="category-name"
+                       maxlength="50"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Description
+                </label>
+
+                <input type="text"
+                       id="category-description"
+                       maxlength="200">
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="cancel-button"
+                        id="cancel-category">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="save-button">
+
+                    Save Category
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+
+<!-- ================= JQUERY ================= -->
+
+<script>
+
+$(document).ready(function () {
+
+    let categories = [];
+
+    let roles = [];
+
+    let policies = [];
+
+    let toastTimer;
+
+
+    // ================= TOAST =================
+
+    function showToast(message) {
+
+        clearTimeout(toastTimer);
+
+        $("#toast")
+            .stop(true, true)
+            .text(message)
+            .css({
+                "display": "block",
+                "visibility": "visible",
+                "opacity": "1"
+            })
+            .addClass("show");
+
+        toastTimer = setTimeout(function () {
+
+            $("#toast")
+                .removeClass("show")
+                .hide();
+
+        }, 3000);
+
+    }
+
+
+    function showError(xhr) {
+
+        const message =
+            xhr.responseJSON?.message ||
+            "Unable to complete the request.";
+
+        showToast(message);
+
+    }
+
+
+    // ================= LOAD ACCESS DATA =================
+
+    function loadAccessData() {
+
+        $.ajax({
+
+            url: "/api/access-data",
+
+            method: "GET",
+
+            dataType: "json",
+
+            success: function (data) {
+
+                roles = data.roles || [];
+
+                categories = data.categories || [];
+
+                policies = data.policies || [];
+
+                updateStatistics();
+
+                renderCategories();
+
+                renderPolicies();
+
+            },
+
+            error: function (xhr) {
+
+                $("#category-table")
+                    .empty()
+                    .append(
+                        $("<tr>").append(
+                            $("<td>")
+                                .attr("colspan", 4)
+                                .text("Failed to load categories.")
+                        )
+                    );
+
+                $("#policy-table")
+                    .empty()
+                    .append(
+                        $("<tr>").append(
+                            $("<td>")
+                                .text("Failed to load policies.")
+                        )
+                    );
+
+                showError(xhr);
+
+            }
+
+        });
+
+    }
+
+
+    // ================= STATISTICS =================
+
+    function updateStatistics() {
+
+        $("#total-roles").text(roles.length);
+
+        $("#total-categories").text(categories.length);
+
+        $("#blocked-policies").text(
+
+            policies.filter(function (policy) {
+
+                return policy.action === "BLOCK";
+
+            }).length
+
+        );
+
+        $("#allowed-policies").text(
+
+            policies.filter(function (policy) {
+
+                return policy.action === "ALLOW";
+
+            }).length
+
+        );
+
+    }
+
+
+    // ================= CATEGORY TABLE =================
+
+    function renderCategories() {
+
+        const table = $("#category-table");
+
+        table.empty();
+
+        if (categories.length === 0) {
+
+            table.append(
+
+                $("<tr>").append(
+
+                    $("<td>")
+                        .attr("colspan", 4)
+                        .addClass("empty-state")
+                        .text("No categories found.")
+
+                )
+
+            );
+
+            return;
+
+        }
+
+
+        $.each(categories, function (_, category) {
+
+            const editButton = $("<button>")
+
+                .addClass("primary-button edit-category")
+
+                .attr("data-id", category.id)
+
+                .text("Edit");
+
+
+            const row = $("<tr>")
+
+                .append($("<td>").text(category.id))
+
+                .append($("<td>").text(category.name))
+
+                .append(
+                    $("<td>").text(category.description || "-")
+                )
+
+                .append($("<td>").append(editButton));
+
+
+            table.append(row);
+
+        });
+
+    }
+
+
+    // ================= POLICY COLORS =================
+
+    function updatePolicyColor(select) {
+
+        const action = select.val();
+
+        const colors = {
+
+            ALLOW: "#22c55e",
+
+            BLOCK: "#ef4444",
+
+            WARNING: "#f59e0b"
+
+        };
+
+        select.css({
+
+            "color": colors[action] || "#94a3b8",
+
+            "background": "#111827",
+
+            "border": "1px solid #334155",
+
+            "border-radius": "6px",
+
+            "padding": "8px",
+
+            "font-weight": "600"
+
+        });
+
+    }
+
+
+    // ================= POLICY TABLE =================
+
+    function renderPolicies() {
+
+        const header = $("#policy-header");
+
+        const table = $("#policy-table");
+
+        header.empty();
+
+        table.empty();
+
+
+        const headerRow = $("<tr>")
+
+            .append($("<th>").text("Category"));
+
+
+        $.each(roles, function (_, role) {
+
+            headerRow.append(
+
+                $("<th>").text(role.name)
+
+            );
+
+        });
+
+
+        header.append(headerRow);
+
+
+        $.each(categories, function (_, category) {
+
+            const row = $("<tr>")
+
+                .append(
+
+                    $("<td>").text(category.name)
+
+                );
+
+
+            $.each(roles, function (_, role) {
+
+                const policy = policies.find(function (item) {
+
+                    return item.role_id === role.id &&
+
+                           item.category_id === category.id;
+
+                });
+
+
+                const select = $("<select>")
+
+                    .addClass("policy-select")
+
+                    .attr("data-role", role.id)
+
+                    .attr("data-category", category.id);
+
+
+                $.each(
+
+                    ["ALLOW", "BLOCK", "WARNING"],
+
+                    function (_, action) {
+
+                        select.append(
+
+                            $("<option>")
+
+                                .val(action)
+
+                                .text(action)
+
+                        );
+
+                    }
+
+                );
+
+
+                if (category.name.toLowerCase().trim() === "malicious") {
+
+                    select.val("BLOCK");
+
+                    select.prop("disabled", true);
+
+                } else if (policy) {
+
+                    select.val(policy.action);
+
+                } else {
+
+                    select.prepend(
+
+                        $("<option>")
+
+                            .val("")
+
+                            .text("NOT SET")
+
+                            .prop("disabled", true)
+
+                    );
+
+                    select.val("");
+
+                }
+
+
+                updatePolicyColor(select);
+
+                row.append(
+
+                    $("<td>").append(select)
+
+                );
+
+            });
+
+
+            table.append(row);
+
+        });
+
+    }
+
+
+    // ================= SAVE POLICY =================
+
+    $(document).on("change", ".policy-select", function () {
+
+        const select = $(this);
+
+        const roleId = Number(select.attr("data-role"));
+
+        const categoryId = Number(select.attr("data-category"));
+
+        const action = select.val();
+
+        select.prop("disabled", true);
+
+
+        $.ajax({
+
+            url: "/api/access-policies",
+
+            method: "POST",
+
+            contentType: "application/json",
+
+            data: JSON.stringify({
+
+                role_id: roleId,
+
+                category_id: categoryId,
+
+                action: action
+
+            }),
+
+            success: function (response) {
+
+                showToast(response.message);
+
+                loadAccessData();
+
+            },
+
+            error: function (xhr) {
+
+                showError(xhr);
+
+                loadAccessData();
+
+            }
+
+        });
+
+    });
+
+
+    // ================= OPEN CATEGORY MODAL =================
+
+    function openCategoryModal(category) {
+
+        $("#category-form")[0].reset();
+
+
+        if (category) {
+
+            $("#modal-title").text("Edit Category");
+
+            $("#category-id").val(category.id);
+
+            $("#category-name").val(category.name);
+
+            $("#category-description").val(
+
+                category.description || ""
+
+            );
+
+        } else {
+
+            $("#modal-title").text("Add Category");
+
+            $("#category-id").val("");
+
+        }
+
+
+        $("#category-modal")
+
+            .addClass("active show")
+
+            .css("display", "flex");
+
+    }
+
+
+    function closeCategoryModal() {
+
+        $("#category-modal")
+
+            .removeClass("active show")
+
+            .hide();
+
+    }
+
+
+    $("#add-category").on("click", function () {
+
+        openCategoryModal(null);
+
+    });
+
+
+    $(document).on("click", ".edit-category", function () {
+
+        const id = Number($(this).attr("data-id"));
+
+        const category = categories.find(function (item) {
+
+            return item.id === id;
+
+        });
+
+        if (category) {
+
+            openCategoryModal(category);
+
+        }
+
+    });
+
+
+    $("#close-category, #cancel-category").on(
+
+        "click",
+
+        closeCategoryModal
+
+    );
+
+
+    // ================= SAVE CATEGORY =================
+
+    $("#category-form").on("submit", function (event) {
+
+        event.preventDefault();
+
+
+        const id = $("#category-id").val();
+
+        const name = $("#category-name").val().trim();
+
+        const description =
+
+            $("#category-description").val().trim();
+
+
+        $.ajax({
+
+            url: id
+
+                ? "/api/categories/" + id
+
+                : "/api/categories",
+
+            method: id ? "PUT" : "POST",
+
+            contentType: "application/json",
+
+            data: JSON.stringify({
+
+                name: name,
+
+                description: description
+
+            }),
+
+            success: function (response) {
+
+                closeCategoryModal();
+
+                showToast(response.message);
+
+                loadAccessData();
+
+            },
+
+            error: showError
+
+        });
+
+    });
+
+
+    // ================= LOAD SECURITY SETTINGS =================
+
+    function loadSecuritySettings() {
+
+        $.ajax({
+
+            url: "/api/security-settings",
+
+            method: "GET",
+
+            dataType: "json",
+
+            success: function (data) {
+
+                $("#max-violations").val(
+
+                    data.max_violations
+
+                );
+
+                $("#first-suspension").val(
+
+                    data.first_suspension_minutes
+
+                );
+
+                $("#second-suspension").val(
+
+                    data.second_suspension_minutes
+
+                );
+
+                $("#third-suspension").val(
+
+                    data.third_suspension_minutes
+
+                );
+
+                $("#auto-suspend").val(
+
+                    String(data.auto_suspend_enabled)
+
+                );
+
+                $("#new-device-approval").val(
+
+                    String(data.new_device_approval)
+
+                );
+
+            },
+
+            error: showError
+
+        });
+
+    }
+
+
+    // ================= SAVE SECURITY SETTINGS =================
+
+    $("#security-form").on("submit", function (event) {
+
+        event.preventDefault();
+
+
+        const settings = {
+
+            max_violations:
+
+                Number($("#max-violations").val()),
+
+            first_suspension_minutes:
+
+                Number($("#first-suspension").val()),
+
+            second_suspension_minutes:
+
+                Number($("#second-suspension").val()),
+
+            third_suspension_minutes:
+
+                Number($("#third-suspension").val()),
+
+            auto_suspend_enabled:
+
+                $("#auto-suspend").val(),
+
+            new_device_approval:
+
+                $("#new-device-approval").val()
+
+        };
+
+
+        $.ajax({
+
+            url: "/api/security-settings",
+
+            method: "PUT",
+
+            contentType: "application/json",
+
+            data: JSON.stringify(settings),
+
+            success: function (response) {
+
+                showToast(response.message);
+
+                loadSecuritySettings();
+
+            },
+
+            error: showError
+
+        });
+
+    });
+
+
+    // ================= VIOLATION HISTORY =================
+
+    function loadViolations() {
+
+        $.ajax({
+
+            url: "/api/violations",
+
+            method: "GET",
+
+            dataType: "json",
+
+            success: function (data) {
+
+                const table = $("#violation-table");
+
+                table.empty();
+
+
+                if (data.length === 0) {
+
+                    table.append(
+
+                        $("<tr>").append(
+
+                            $("<td>")
+
+                                .attr("colspan", 7)
+
+                                .addClass("empty-state")
+
+                                .text("No violations recorded.")
+
+                        )
+
+                    );
+
+                    return;
+
+                }
+
+
+                $.each(data, function (_, violation) {
+
+                    const row = $("<tr>")
+
+                        .append(
+
+                            $("<td>").text(violation.device_name || "-")
+
+                        )
+
+                        .append(
+
+                            $("<td>").text(violation.ip_address || "-")
+
+                        )
+
+                        .append(
+
+                            $("<td>").text(violation.domain || "-")
+
+                        )
+
+                        .append(
+
+                            $("<td>").text(violation.category || "-")
+
+                        )
+
+                        .append(
+
+                            $("<td>").text(violation.violation_type || "-")
+
+                        )
+
+                        .append(
+
+                            $("<td>").text(violation.action_taken || "-")
+
+                        )
+
+                        .append(
+
+                            $("<td>").text(violation.created_at || "-")
+
+                        );
+
+
+                    table.append(row);
+
+                });
+
+            },
+
+            error: showError
+
+        });
+
+    }
+
+
+    // ================= REFRESH =================
+
+    function refreshAll() {
+
+        loadAccessData();
+
+        loadSecuritySettings();
+
+        loadViolations();
+
+    }
+
+
+    $("#refresh-data").on("click", function () {
+
+        refreshAll();
+
+    });
+
+
+    // ================= INITIALIZATION =================
+
+    refreshAll();
+
+
+    setInterval(loadViolations, 10000);
+
+});
+
+</script>
+
+</body>
+
+</html>

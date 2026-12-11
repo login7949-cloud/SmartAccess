@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Permissions | SmartAccess</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <h2>SmartAccess</h2>
+        <p>Network Protection</p>
+    </div>
+
+    <p class="menu-label">WORKSPACE</p>
+
+    <nav class="navigation">
+        <a href="/" class="nav-item">Dashboard</a>
+        <a href="/device-permissions" class="nav-item active">Device Permissions</a>
+        <a href="/access-control" class="nav-item">Access Control</a>
+        <a href="/activity-logs" class="nav-item">Activity Logs</a>
+        <a href="/security-alerts" class="nav-item">Security Alerts</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="server-info">
+            <strong>Local Server</strong>
+            <p>Windows 11</p>
+        </div>
+    </div>
+
+</aside>
+
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            Device Management / Permissions
+        </div>
+
+        <div class="topbar-right">
+            <span class="live-badge">Access Management</span>
+        </div>
+    </header>
+
+
+    <div class="content">
+
+        <section class="page-heading">
+            <div>
+                <h1>Device Permissions</h1>
+                <p>Manage which devices can access your hotspot.</p>
+            </div>
+
+            <button class="primary-button" id="refresh-devices">
+                Refresh Data
+            </button>
+        </section>
+
+
+        <section class="statistics">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Devices</span>
+                </div>
+                <h2 id="total-count">0</h2>
+                <p>Registered devices</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Allowed</span>
+                </div>
+                <h2 id="allowed-count">0</h2>
+                <p>Permitted devices</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Denied</span>
+                </div>
+                <h2 id="denied-count">0</h2>
+                <p>Restricted devices</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Suspended</span>
+                </div>
+                <h2 id="suspended-count">0</h2>
+                <p>Suspended devices</p>
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Registered Devices</h2>
+                    <p>Control individual device permissions.</p>
+                </div>
+
+                <div class="search-box">
+                    <input type="text"
+                           id="device-search"
+                           placeholder="Search device...">
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Device Name</th>
+                            <th>IP Address</th>
+                            <th>MAC Address</th>
+                            <th>Role</th>
+                            <th>Access Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="permission-table">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Loading devices...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="panel-footer">
+                <span id="device-total">Loading...</span>
+                <span>Device Permission Management</span>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            SmartAccess © 2026
+        </footer>
+
+    </div>
+
+</main>
+
+
+<!-- EDIT PERMISSION MODAL -->
+
+<div id="permission-modal" class="modal-overlay">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <div>
+                <h2>Update Device Permission</h2>
+                <p>Change device access status.</p>
+            </div>
+
+            <button id="close-permission" class="close-modal">
+                &times;
+            </button>
+        </div>
+
+        <form id="permission-form">
+
+            <input type="hidden" id="permission-device-id">
+
+            <div class="form-group">
+                <label>Device Name</label>
+                <input type="text" id="permission-device-name" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Current Role</label>
+                <input type="text" id="permission-device-role" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Access Permission</label>
+
+                <select id="permission-status" required>
+                    <option value="ALLOWED">ALLOWED</option>
+                    <option value="DENIED">DENIED</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="SUSPENDED">SUSPENDED</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        id="cancel-permission"
+                        class="cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="save-button">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+<script src="/static/js/device_permissions.js"></script>
+
+</body>
+</html>

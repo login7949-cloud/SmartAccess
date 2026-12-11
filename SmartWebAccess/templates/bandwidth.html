@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bandwidth Management | SmartAccess</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+    <link rel="stylesheet"
+          href="/static/css/activity.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body>
+
+    <div class="activity-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="activity-sidebar">
+
+            <h2>SmartAccess</h2>
+
+            <p class="sidebar-subtitle">
+                Network Protection
+            </p>
+
+            <nav>
+
+                <a href="/">
+                    Dashboard
+                </a>
+
+                <a href="/device-permissions">
+                    Device Permissions
+                </a>
+
+                <a href="/access-control">
+                    Access Control
+                </a>
+
+                <a href="/bandwidth" class="active">
+                    Bandwidth Management
+                </a>
+
+                <a href="/activity-logs">
+                    Activity Logs
+                </a>
+
+                <a href="/security-alerts">
+                    Security Alerts
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="activity-main">
+
+            <header class="activity-header">
+
+                <div>
+
+                    <h1>Bandwidth Management</h1>
+
+                    <p>
+                        Manage download and upload limits
+                        for individual hotspot devices.
+                    </p>
+
+                </div>
+
+                <button id="refreshBandwidth"
+                        class="activity-button">
+
+                    Refresh Data
+
+                </button>
+
+            </header>
+
+
+            <!-- STATISTICS -->
+
+            <section class="activity-stats">
+
+                <div class="activity-card">
+
+                    <span>Total Devices</span>
+
+                    <h2 id="totalDevices"
+                        class="text-blue">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>Limited Devices</span>
+
+                    <h2 id="limitedDevices"
+                        class="text-yellow">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>Unlimited Devices</span>
+
+                    <h2 id="unlimitedDevices"
+                        class="text-green">0</h2>
+
+                </div>
+
+                <div class="activity-card">
+
+                    <span>Total Data Usage</span>
+
+                    <h2 id="totalUsage">0 MB</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEVICE TABLE -->
+
+            <section class="activity-panel">
+
+                <h2>Device Bandwidth Configuration</h2>
+
+                <div class="activity-filters">
+
+                    <input type="search"
+                           id="searchDevices"
+                           placeholder="Search device, IP or role">
+
+                    <select id="bandwidthFilter">
+
+                        <option value="">
+                            All Bandwidth Settings
+                        </option>
+
+                        <option value="LIMITED">
+                            Limited
+                        </option>
+
+                        <option value="UNLIMITED">
+                            Unlimited
+                        </option>
+
+                    </select>
+
+                    <select id="statusFilter">
+
+                        <option value="">
+                            All Connection Status
+                        </option>
+
+                        <option value="ONLINE">
+                            Online
+                        </option>
+
+                        <option value="OFFLINE">
+                            Offline
+                        </option>
+
+                        <option value="UNKNOWN">
+                            Unknown
+                        </option>
+
+                    </select>
+
+                    <button id="resetFilters"
+                            class="activity-button secondary">
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+
+                <div class="activity-table-wrapper">
+
+                    <table class="activity-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Device</th>
+                                <th>IP Address</th>
+                                <th>Role</th>
+                                <th>Connection</th>
+                                <th>Download Limit</th>
+                                <th>Upload Limit</th>
+                                <th>Data Usage</th>
+                                <th>Bandwidth Setting</th>
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="bandwidthTable">
+
+                            <tr>
+
+                                <td colspan="9"
+                                    class="empty-state">
+
+                                    Loading devices...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="activity-pagination">
+
+                    <span id="deviceCount">
+                        Showing 0 devices
+                    </span>
+
+                    <span id="lastUpdate">
+                        Waiting for server...
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFORMATION -->
+
+            <section class="activity-panel">
+
+                <h2>Bandwidth Information</h2>
+
+                <p>
+                    Download Limit:
+                    Maximum configured incoming data rate.
+                </p>
+
+                <p>
+                    Upload Limit:
+                    Maximum configured outgoing data rate.
+                </p>
+
+                <p>
+                    Unlimited:
+                    No bandwidth limit configured.
+                </p>
+
+                <p>
+                    Data Usage:
+                    Total recorded incoming and outgoing data.
+                </p>
+
+                <p class="activity-note">
+
+                    Bandwidth limits are measured in Mbps.
+                    A value of 0 means Unlimited.
+                    Actual enforcement requires an active
+                    bandwidth controller.
+
+                </p>
+
+            </section>
+
+
+            <footer class="footer">
+
+                SmartAccess © 2026
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- BANDWIDTH CONFIGURATION MODAL -->
+
+    <div id="bandwidthModal"
+         class="modal-overlay"
+         style="display: none;">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Configure Bandwidth</h2>
+
+                    <p>
+                        Set individual device speed limits.
+                    </p>
+
+                </div>
+
+                <button id="closeBandwidth"
+                        class="close-modal"
+                        type="button">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <form id="bandwidthForm">
+
+                <input type="hidden"
+                       id="bandwidthDeviceId">
+
+
+                <div class="form-group">
+
+                    <label>Device Name</label>
+
+                    <input type="text"
+                           id="bandwidthDeviceName"
+                           readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>IP Address</label>
+
+                    <input type="text"
+                           id="bandwidthDeviceIp"
+                           readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Download Limit (Mbps)
+                    </label>
+
+                    <input type="number"
+                           id="downloadLimit"
+                           min="0"
+                           max="10000"
+                           step="0.01"
+                           required>
+
+                    <small>
+                        Enter 0 for Unlimited.
+                    </small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Upload Limit (Mbps)
+                    </label>
+
+                    <input type="number"
+                           id="uploadLimit"
+                           min="0"
+                           max="10000"
+                           step="0.01"
+                           required>
+
+                    <small>
+                        Enter 0 for Unlimited.
+                    </small>
+
+                </div>
+
+
+                <!-- QUICK CONFIGURATION -->
+
+                <div class="form-group">
+
+                    <label>Quick Configuration</label>
+
+                    <div style="
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 8px;
+                    ">
+
+                        <button type="button"
+                                class="activity-button secondary bandwidth-preset"
+                                data-download="1"
+                                data-upload="1">
+
+                            1 / 1 Mbps
+
+                        </button>
+
+                        <button type="button"
+                                class="activity-button secondary bandwidth-preset"
+                                data-download="5"
+                                data-upload="2">
+
+                            5 / 2 Mbps
+
+                        </button>
+
+                        <button type="button"
+                                class="activity-button secondary bandwidth-preset"
+                                data-download="10"
+                                data-upload="5">
+
+                            10 / 5 Mbps
+
+                        </button>
+
+                        <button type="button"
+                                class="activity-button secondary bandwidth-preset"
+                                data-download="20"
+                                data-upload="10">
+
+                            20 / 10 Mbps
+
+                        </button>
+
+                        <button type="button"
+                                class="activity-button secondary bandwidth-preset"
+                                data-download="0"
+                                data-upload="0">
+
+                            Unlimited
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                            id="cancelBandwidth"
+                            class="cancel-button">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            id="saveBandwidth"
+                            class="save-button">
+
+                        Save Configuration
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICATION -->
+
+    <div id="toast" class="toast"></div>
+
+
+    <script src="/static/js/bandwidth.js"></script>
+
+</body>
+
+</html>
